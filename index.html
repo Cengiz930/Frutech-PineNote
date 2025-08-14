@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Frutech PineNote</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f9f3f0, #ffe6e6);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      resize: none;
+      background: #fffaf0;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #fcbf49;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #f77f00;
+    }
+
+    .fruit {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      font-size: 14px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+     <div class="fruit">🍍🍓🍊</div>
+     <h1>Frutech PineNote</h1>
+     <textarea id="noteArea" placeholder="Write your notes here..."></textarea>
+     <br>
+     <button onclick="saveNote()">Save Note</button>
+  </div>
+
+  <footer>
+    © 2025 Frutech Systems - Created by Cengiz Kara and Other Developers.
+  </footer>
+
+  <script>
+    const noteArea = document.getElementById('noteArea');
+    noteArea.value = localStorage.getItem('pineNote') || '';
+
+    function saveNote() {
+      localStorage.setItem('pineNote', noteArea.value);
+      alert('Your note has been saved! 📝');
+    }
+  </script>
+</body>
